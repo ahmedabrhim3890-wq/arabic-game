@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدّي اللغة العربية</title>
+<style>
+:root{--bg:#071426;--panel:#10243d;--panel2:#152e4c;--gold:#e8bd62;--cyan:#70d6df;--white:#f5f7fb;--muted:#a9b8ca;--good:#39c58a;--bad:#ef7373}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 5%,#17395a 0,transparent 35%),linear-gradient(145deg,#06101f,#0b1d33 65%,#071426);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ffffff20;padding-bottom:15px}
+.brand{font-weight:bold;letter-spacing:.3px;color:var(--gold)}.tag{border:1px solid #e8bd6266;color:var(--gold);border-radius:30px;padding:7px 13px;font-size:13px}
+h1{font-size:clamp(30px,6vw,54px);margin:25px 0 8px;line-height:1.2}.lead{color:var(--muted);font-size:17px;line-height:1.8}
+.card{background:linear-gradient(145deg,#132b47,#0e2037);border:1px solid #ffffff1c;border-radius:22px;padding:22px;box-shadow:0 18px 50px #0004}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:13px 17px;font-weight:bold;transition:.15s}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.primary{background:linear-gradient(100deg,var(--gold),#f3d995);color:#18263a}.secondary{background:#1c3b5d;color:var(--white);border:1px solid #ffffff24}.ghost{background:transparent;border:1px solid #ffffff35;color:var(--muted)}
+.category{min-height:120px;text-align:right;background:#132b47;border:1px solid #ffffff22;color:white}.category b{display:block;color:var(--gold);font-size:20px;margin-bottom:8px}.category small{color:var(--muted)}
+label{display:block;color:var(--muted);margin:10px 0 6px}input{width:100%;background:#09182a;border:1px solid #ffffff2b;color:white;padding:12px;border-radius:10px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.hidden{display:none!important}
+.scorebar{display:flex;gap:10px;flex-wrap:wrap}.score{background:#091a2d;border:1px solid #ffffff20;padding:10px 14px;border-radius:12px;color:var(--muted)}.score strong{color:var(--gold);font-size:20px;margin-right:8px}
+.progress{height:8px;background:#ffffff1b;border-radius:20px;overflow:hidden;margin:18px 0}.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0%;transition:width .3s}
+.question{font-size:clamp(22px,4vw,32px);line-height:1.6;margin:20px 0}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.answer{background:#1a3858;border:1px solid #ffffff24;color:white;text-align:right;min-height:62px}.answer:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cyan)}.answer:disabled{cursor:default;opacity:.85}.answer.correct{background:#124b3a;border-color:var(--good)}.answer.wrong{background:#512d36;border-color:var(--bad)}
+.feedback{padding:13px 15px;border-radius:12px;margin-top:15px;line-height:1.7}.feedback.good{background:#164332;color:#baf3d9}.feedback.bad{background:#4a2931;color:#ffd0d0}
+.timer{font-size:23px;color:var(--gold);font-weight:bold}.muted{color:var(--muted)}.bigscore{font-size:clamp(42px,9vw,76px);color:var(--gold);font-weight:bold}.footer{color:#8295aa;text-align:center;font-size:12px;margin:28px 0 8px}
+@media(max-width:600px){.answers{grid-template-columns:1fr}.wrap{padding:15px}.card{padding:17px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">✦ تحدّي اللغة العربية</div><div class="tag">مسابقة تعليمية تفاعلية</div></header>
+<section id="home">
+<h1>هل أنت مستعد للتحدّي؟</h1>
+<p class="lead">اختبر معلوماتك في النحو والقراءة والأدب والبلاغة والإملاء. اختر فريقك، اجمع النقاط، وكن بطل اللغة العربية!</p>
+<div class="card">
+ <div class="grid">
+  <div><label for="team1">اسم الفريق الأول</label><input id="team1" value="فريق الأبطال" maxlength="24"></div>
+  <div><label for="team2">اسم الفريق الثاني</label><input id="team2" value="فريق العباقرة" maxlength="24"></div>
+ </div>
+ <div class="row between"><span class="muted">كل سؤال = 10 نقاط • الوقت = 20 ثانية</span><button class="primary" onclick="start()">ابدأ المسابقة ←</button></div>
+</div>
+<h2>اختر مجال التحدّي</h2>
+<div class="grid">
+ <button class="category" onclick="start('نحو')"><b>📘 النحو</b><small>الجملة الاسمية والفعلية، المبتدأ والخبر، النواسخ</small></button>
+ <button class="category" onclick="start('قراءة')"><b>📖 القراءة</b><small>الفهم والمعاني والأفكار</small></button>
+ <button class="category" onclick="start('أدب')"><b>✒️ الأدب</b><small>الشعر والنثر والصور الجمالية</small></button>
+ <button class="category" onclick="start('بلاغة')"><b>🎨 البلاغة</b><small>التشبيه والاستعارة والكناية</small></button>
+ <button class="category" onclick="start('إملاء')"><b>🖋️ الإملاء</b><small>الهمزة والتاء وعلامات الترقيم</small></button>
+ <button class="category" onclick="start()"><b>🏆 تحدّي شامل</b><small>أسئلة من جميع المجالات</small></button>
+</div>
+</section>
+<section id="game" class="hidden">
+<div class="row between"><div class="scorebar"><div class="score" id="s1">الفريق الأول <strong>0</strong></div><div class="score" id="s2">الفريق الثاني <strong>0</strong></div></div><div class="timer" id="timer">⏱ 20</div></div>
+<div class="progress"><div id="progress"></div></div>
+<div class="row between muted"><span id="round">السؤال 1</span><span id="category">النحو</span></div>
+<div class="card">
+<div class="question" id="question"></div><div class="answers" id="answers"></div><div id="feedback" class="hidden"></div>
+<div class="row between" style="margin-top:18px"><span class="muted" id="turn"></span><button class="primary hidden" id="next" onclick="nextQuestion()">السؤال التالي ←</button></div>
+</div>
+</section>
+<section id="result" class="hidden">
+<div class="card" style="text-align:center;padding:35px 20px"><div style="font-size:50px">🏆</div><h1 id="winnerTitle">أحسنتم!</h1><p class="lead">انتهت المسابقة، وهذه هي النتيجة النهائية</p><div class="bigscore" id="finalScore">0 - 0</div><h2 id="winner"></h2><p class="muted" id="summary"></p><button class="primary" onclick="location.reload()">العب من جديد ↻</button></div>
+</section>
+<div class="footer">إعداد: مسابقة صفّية تعليمية • بالتوفيق للجميع</div>
+</main>
+<script>
+const bank=[
+{c:'نحو',q:'ما الركنان الأساسيان للجملة الاسمية؟',a:['المبتدأ والخبر','الفعل والفاعل','الفعل والمفعول به','الحرف والاسم'],k:0,e:'الجملة الاسمية تبدأ باسم، وتتكوّن غالبًا من مبتدأ وخبر.'},
+{c:'نحو',q:'ما علامة رفع المبتدأ المفرد؟',a:['الفتحة','الضمة','الكسرة','السكون'],k:1,e:'يرفع المبتدأ بالضمة إذا كان مفردًا أو جمع تكسير أو جمع مؤنث سالمًا.'},
+{c:'نحو',q:'أيّ الكلمات التالية من أخوات كان؟',a:['إنّ','ليت','أصبح','لعلّ'],k:2,e:'أصبح من أخوات كان؛ ترفع الاسم وتنصب الخبر.'},
+{c:'نحو',q:'ماذا تفعل إنّ وأخواتها بالجملة الاسمية؟',a:['ترفع المبتدأ والخبر','تنصب الاسم وترفع الخبر','تنصب الفعل','تجزم الفعل'],k:1,e:'إنّ وأخواتها تنصب المبتدأ ويسمّى اسمها، وترفع الخبر.'},
+{c:'نحو',q:'في جملة «الطالبُ مجتهدٌ»، كلمة «مجتهد» تعرب:',a:['مبتدأ','فاعلًا','خبرًا','مفعولًا به'],k:2,e:'مجتهدٌ خبر مرفوع وعلامة رفعه الضمة.'},
+{c:'نحو',q:'أيّ جملة مما يأتي جملة فعلية؟',a:['العلم نور','الجو معتدل','يقرأ الطالب','المدرسة واسعة'],k:2,e:'الجملة الفعلية تبدأ بفعل: يقرأ الطالب.'},
+{c:'قراءة',q:'ما الفكرة الرئيسة من نص يتحدث عن قيمة التعاون؟',a:['أهمية العمل الفردي فقط','أن التعاون يساعد على النجاح','ترك مساعدة الآخرين','الابتعاد عن الفريق'],k:1,e:'الفكرة الرئيسة هي أن التعاون سبب للقوة والنجاح.'},
+{c:'قراءة',q:'مرادف كلمة «يزدهر» هو:',a:['يتراجع','ينمو ويتقدم','يختفي','يتوقف'],k:1,e:'يزدهر تعني ينمو ويتقدم.'},
+{c:'قراءة',q:'مضاد كلمة «الشجاعة» هو:',a:['الإقدام','القوة','الجبن','الصبر'],k:2,e:'مضاد الشجاعة هو الجبن.'},
+{c:'قراءة',q:'ما أفضل طريقة لتحديد الفكرة العامة لفقرة؟',a:['قراءة العنوان فقط','فهم المعنى العام وتكرار الأفكار','اختيار أطول كلمة','قراءة آخر سطر فقط'],k:1,e:'نحدد الفكرة العامة بفهم مضمون الفقرة والأفكار المتكررة.'},
+{c:'أدب',q:'ما الفن الأدبي الذي يعتمد على الأبيات والوزن والقافية غالبًا؟',a:['القصة','المقال','الشعر','الرسالة'],k:2,e:'الشعر من الفنون الأدبية التي تقوم غالبًا على الوزن والقافية.'},
+{c:'أدب',q:'النص الذي يعرض فكرة ويناقشها في فقرات يُسمّى غالبًا:',a:['مقالًا','مسرحية فقط','بيتًا شعريًا','مثلًا'],k:0,e:'المقال نص نثري يعرض فكرة أو قضية ويناقشها.'},
+{c:'أدب',q:'من عناصر القصة:',a:['الشخصيات والأحداث والزمان والمكان','القافية فقط','حروف الجر','علامات الإعراب'],k:0,e:'من عناصر القصة الشخصيات والأحداث والزمان والمكان.'},
+{c:'بلاغة',q:'في عبارة «الجندي كالأسد في الشجاعة» صورة بلاغية هي:',a:['استعارة','تشبيه','كناية','طباق'],k:1,e:'وجود أداة التشبيه «الكاف» يجعلها تشبيهًا.'},
+{c:'بلاغة',q:'الجمع بين كلمتين متضادتين مثل «الليل والنهار» يسمى:',a:['جناسًا','طباقًا','سجعًا','تشبيهًا'],k:1,e:'الطباق هو الجمع بين لفظين متضادين.'},
+{c:'بلاغة',q:'أيّ مما يلي أداة تشبيه؟',a:['في','ثم','كأنّ','لم'],k:2,e:'كأنّ من أدوات التشبيه.'},
+{c:'إملاء',q:'أيّ الكلمات كُتبت كتابة صحيحة؟',a:['مسؤلية','مسؤولية','مسئوليه','مسؤليه'],k:1,e:'الصواب: مسؤولية.'},
+{c:'إملاء',q:'تُكتب الهمزة في كلمة «أحمد» على:',a:['الألف','الواو','الياء','السطر'],k:0,e:'همزة «أحمد» همزة قطع على الألف.'},
+{c:'إملاء',q:'أيّ الكلمات تنتهي بتاء مربوطة؟',a:['بيت','مدرسة','صوت','وقت'],k:1,e:'كلمة مدرسة تنتهي بتاء مربوطة.'},
+{c:'إملاء',q:'علامة الترقيم المناسبة في نهاية السؤال هي:',a:['،','!','؟','.'],k:2,e:'توضع علامة الاستفهام «؟» في نهاية السؤال.'}
+];
+let questions=[],idx=0,scores=[0,0],turn=0,timerId=null,seconds=20,locked=false,teamNames=[];
+function start(cat){teamNames=[document.getElementById('team1').value.trim()||'الفريق الأول',document.getElementById('team2').value.trim()||'الفريق الثاني'];questions=(cat?bank.filter(x=>x.c===cat):[...bank]).sort(()=>Math.random()-.5);idx=0;scores=[0,0];turn=0;document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+function render(){locked=false;seconds=20;clearInterval(timerId);let q=questions[idx];document.getElementById('round').textContent=`السؤال ${idx+1} من ${questions.length}`;document.getElementById('category').textContent=q.c;document.getElementById('question').textContent=q.q;document.getElementById('feedback').className='hidden';document.getElementById('next').classList.add('hidden');document.getElementById('progress').style.width=(idx/questions.length*100)+'%';document.getElementById('turn').textContent='الدور على: '+teamNames[turn];document.getElementById('s1').innerHTML=teamNames[0]+' <strong>'+scores[0]+'</strong>';document.getElementById('s2').innerHTML=teamNames[1]+' <strong>'+scores[1]+'</strong>';let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=['أ','ب','ج','د'][i]+') '+a;b.onclick=()=>choose(i);box.appendChild(b)});tick()}
+function tick(){document.getElementById('timer').textContent='⏱ '+seconds;timerId=setInterval(()=>{seconds--;document.getElementById('timer').textContent='⏱ '+seconds;if(seconds<=0){clearInterval(timerId);choose(-1)}},1000)}
+function choose(n){if(locked)return;locked=true;clearInterval(timerId);let q=questions[idx],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.k)b.classList.add('correct');else if(i===n)b.classList.add('wrong')});let good=n===q.k;if(good)scores[turn]+=10;let f=document.getElementById('feedback');f.className='feedback '+(good?'good':'bad');f.textContent=(good?'إجابة صحيحة! +10 نقاط. ':'ليست الإجابة الصحيحة. ')+q.e;document.getElementById('s1').innerHTML=teamNames[0]+' <strong>'+scores[0]+'</strong>';document.getElementById('s2').innerHTML=teamNames[1]+' <strong>'+scores[1]+'</strong>';document.getElementById('next').classList.remove('hidden');document.getElementById('next').textContent=idx===questions.length-1?'عرض النتيجة 🏆':'السؤال التالي ←'}
+function nextQuestion(){idx++;if(idx>=questions.length){finish();return}turn=1-turn;render()}
+function finish(){document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('progress').style.width='100%';document.getElementById('finalScore').textContent=scores[0]+' - '+scores[1];let msg=scores[0]===scores[1]?'تعادل رائع!':scores[0]>scores[1]?'الفائز: '+teamNames[0]+' 🎉':'الفائز: '+teamNames[1]+' 🎉';document.getElementById('winnerTitle').textContent=scores[0]===scores[1]?'تعادل الأبطال!':'مبروك للفائز!';document.getElementById('winner').textContent=msg;document.getElementById('summary').textContent='أحسنتم جميعًا! المعرفة هي المكسب الحقيقي.'}
+</script></body></html>
